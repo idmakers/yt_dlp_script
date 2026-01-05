@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YT High-Res Downloader</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+    <!-- Google Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <div class="glass-panel">
+            <h1>Batch Downloader</h1>
+            <p class="subtitle">Enter multiple YouTube, Threads, or Instagram URLs (one per line)</p>
+
+            <div class="input-group">
+                <textarea id="urlInput" placeholder="Paste Links here (YouTube,  IG)..." rows="4"></textarea>
+            </div>
+
+            <button id="downloadBtn" onclick="queueDownloads()" class="full-width-btn">Add to Queue</button>
+
+            <div class="queue-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h3 style="margin: 0;">Download Queue</h3>
+                    <button onclick="clearQueue()"
+                        style="padding: 5px 10px; font-size: 0.8rem; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #aaa; border-radius: 6px; cursor: pointer;">Clear
+                        Finished</button>
+                </div>
+                <div id="jobList" class="job-list">
+                    <!-- Jobs will appear here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}?v=3"></script>
+</body>
+
+</html>

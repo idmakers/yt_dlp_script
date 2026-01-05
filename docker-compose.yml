@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  yt-downloaderb:
+    build: .
+    image: yt-downloaderb:latest
+    container_name: yt-downloaderb
+    ports:
+      - "5001:5001"
+    volumes:
+      - .:/app
+      - ./downloads:/app/downloads
+      - /mnt/user/concert/YT_download:/mnt/user/concert/YT_download
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Taipei
+    labels:
+      # This label tells Unraid to add a "WebUI" option in the context menu
+      # [IP] is automatically replaced by your Unraid server's IP
+      net.unraid.docker.webui: "http://[IP]:5001"
+      # Optional: Add an icon (YouTube logo) for better visibility in the list
+      net.unraid.docker.icon: "/mnt/user/appdata/YT_download/YouTube_full-color_icon_(2017).svg"
