@@ -10,6 +10,7 @@ services:
     volumes:
       - .:/app
       - ./downloads:/app/downloads
+      - ./cookies:/app/cookies
       - /mnt/user/concert/YT_download:/mnt/user/concert/YT_download
     restart: unless-stopped
     environment:

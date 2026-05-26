@@ -6,19 +6,31 @@ import sys
 # or fallback to user provided path if needed (but Dockerfile installs it globally)
 FFMPEG_LOCATION = None
 
+# Path for cookies file (Netscape format, exported from browser)
+COOKIES_FILE = '/app/cookies/cookies.txt'
+
+
+def _is_bilibili(url):
+    return 'bilibili.com' in url or 'b23.tv' in url
+
+
 def download_video(url, progress_hook=None, output_path=None):
     # Ensure downloads directory exists
     if not output_path:
         output_path = '/mnt/user/concert/YT_download'
     
     os.makedirs(output_path, exist_ok=True)
+
+    # For Bilibili, request best quality (needs cookies for HD)
+    if _is_bilibili(url):
+        fmt = 'bestvideo+bestaudio/best'
+    else:
+        fmt = 'bestvideo[height<=1080]+bestaudio/best[height<=1080]'
     
     ydl_opts = {
-        # Download best video no better than 1080p and best audio
-        'format': 'bestvideo[height<=1080]+bestaudio/best[height<=1080]',
+        'format': fmt,
         # Merge them into mp4
         'merge_output_format': 'mp4',
-        # Merging handled by format selection or post-processing
         # Output template to downloads folder
         'outtmpl': os.path.join(output_path, '%(title)s.%(ext)s'),
         # Ensure only the video is downloaded, not the whole playlist
@@ -31,6 +43,10 @@ def download_video(url, progress_hook=None, output_path=None):
         # Ignore errors for playlists/multiple items if one fails
         'ignoreerrors': True,
     }
+
+    # Use cookies file if it exists (required for Bilibili HD)
+    if os.path.isfile(COOKIES_FILE):
+        ydl_opts['cookiefile'] = COOKIES_FILE
     
     if progress_hook:
         ydl_opts['progress_hooks'] = [progress_hook]
