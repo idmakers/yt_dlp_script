@@ -39,9 +39,17 @@ def download_video(url, progress_hook=None, output_path=None):
         'http_headers': {
             'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
             'Accept-Language': 'en-US,en;q=0.9',
+            'Referer': 'https://www.bilibili.com/',
         },
         # Ignore errors for playlists/multiple items if one fails
         'ignoreerrors': True,
+        # Retry and timeout settings for large files / unstable connections
+        'retries': 10,
+        'fragment_retries': 10,
+        'file_access_retries': 5,
+        'socket_timeout': 60,
+        # Continue downloading partially downloaded files
+        'continuedl': True,
     }
 
     # Use cookies file if it exists (required for Bilibili HD)
