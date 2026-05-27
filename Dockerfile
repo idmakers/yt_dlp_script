@@ -1,9 +1,10 @@
 # Use official Python runtime as a parent image
 FROM python:3.10-slim
 
-# Install system dependencies including ffmpeg
+# Install system dependencies including ffmpeg and aria2
 RUN apt-get update && apt-get install -y \
     ffmpeg \
+    aria2 \
     && rm -rf /var/lib/apt/lists/*
 
 # Set the working directory in the container

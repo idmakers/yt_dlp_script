@@ -44,13 +44,36 @@ def download_video(url, progress_hook=None, output_path=None):
         # Ignore errors for playlists/multiple items if one fails
         'ignoreerrors': True,
         # Retry and timeout settings for large files / unstable connections
-        'retries': 10,
-        'fragment_retries': 10,
-        'file_access_retries': 5,
-        'socket_timeout': 60,
+        'retries': 30,
+        'fragment_retries': 30,
+        'file_access_retries': 10,
+        'socket_timeout': 300,
         # Continue downloading partially downloaded files
         'continuedl': True,
     }
+
+    # Bilibili-specific: disable continuedl and use native downloader
+    # continuedl corrupts fragmented .m4s files when resuming from partial downloads
+    if _is_bilibili(url):
+        ydl_opts['continuedl'] = False
+        ydl_opts['overwrites'] = True
+
+    # Use aria2c for non-Bilibili sites only
+    # Bilibili uses .m4s DASH format which requires yt-dlp's native downloader
+    # to properly handle initialization segments
+    if not _is_bilibili(url):
+        ydl_opts['external_downloader'] = 'aria2c'
+        ydl_opts['external_downloader_args'] = {
+            'aria2c': [
+                '--max-connection-per-server=16',
+                '--split=16',
+                '--min-split-size=1M',
+                '--max-tries=10',
+                '--retry-wait=5',
+                '--timeout=120',
+                '--connect-timeout=30',
+            ]
+        }
 
     # Use cookies file if it exists (required for Bilibili HD)
     if os.path.isfile(COOKIES_FILE):
